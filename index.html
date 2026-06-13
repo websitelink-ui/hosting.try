@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Appolo Pharmacy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#1dd1a1;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    background:#0f9b8e;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:17px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    background:#16c79a;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    padding:10px 0;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center; /* CENTER NAVBAR */
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    list-style:none;
+    padding:0 15px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.1);
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:500;
+    transition:0.3s;
+    display:block;
+}
+
+nav ul li a:hover{
+    background:white;
+    color:#0f9b8e;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:linear-gradient(to bottom,#e8fff9,#ffffff);
+    text-align:center;
+    padding:70px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    color:#0f9b8e;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    width:92%;
+    max-width:1200px;
+    margin:30px auto;
+    background:white;
+    border-radius:20px;
+    padding:50px 30px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0f9b8e;
+    font-size:34px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#f8fffd;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:contain;
+    background:#f5f5f5;
+    border-radius:12px;
+    padding:5px;
+}
+
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+
+
+.shop_gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:15px;
+    background:#f8fffd;
+    padding:5px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    text-align:center;
+    background:#e8fff9;
+    padding:30px;
+    border-radius:15px;
+}
+
+.contact p{
+    margin-bottom:12px;
+    font-size:17px;
+}
+
+/* =========================
+   MAP
+========================= */
+
+iframe{
+    width:100%;
+    height:320px;
+    border:none;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#0f9b8e;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* =========================
+   FLOATING BUTTONS
+========================= */
+
+.floating-buttons{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:9999;
+}
+
+.call-btn{
+    background:#007bff;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:50px;
+    font-weight:600;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.whatsapp-btn{
+    background:#25D366;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:50px;
+    font-weight:600;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   TABLET VIEW
+========================= */
+
+@media(max-width:1024px){
+
+    header h1{
+        font-size:34px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    section{
+        width:95%;
+        padding:40px 25px;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+/* =========================
+   MOBILE VIEW
+========================= */
+
+@media(max-width:768px){
+
+    header{
+        padding:25px 15px;
+    }
+
+    header h1{
+        font-size:28px;
+        line-height:1.4;
+    }
+
+    header p{
+        font-size:15px;
+    }
+
+    .hero{
+        padding:50px 15px;
+    }
+
+    .hero h1{
+        font-size:30px;
+        line-height:1.3;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    section{
+        width:95%;
+        padding:35px 15px;
+        margin:20px auto;
+    }
+
+    section h2{
+        font-size:26px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery img{
+        height:auto;
+    }
+
+    .contact p{
+        font-size:14px;
+        word-break:break-word;
+    }
+
+    iframe{
+        height:250px;
+    }
+
+   .floating-buttons{
+    right:12px;
+    bottom:12px;
+    gap:8px;
+}
+
+.call-btn,
+.whatsapp-btn{
+    padding:10px 14px;
+    font-size:13px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1> APPOLO PHARMACY </h1>
+    <p></p>
+    <p>Your Trusted Online & Offline Pharmacy</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctor">Doctor</a></li>
+        <li><a href="#shop">Medical Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="hero" id="home">
+    <h1>Welcome to Appolo Pharmacy</h1>
+    <p>All types of genuine medicines and healthcare products available.</p>
+</div>
+
+<section id="about">
+
+    <h2>About Us</h2>
+
+    <p style="text-align:center; max-width:800px; margin:auto; line-height:1.8;">
+       Appolo Pharmacy provides trusted medicines and healthcare products to customers.
+        We focus on quality medicines, affordable prices, and customer satisfaction.
+    </p>
+
+</section>
+
+<section id="services">
+
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>💊 Medicines</h3>
+            <p>All branded and generic medicines available.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚚 Home Delivery</h3>
+            <p>Fast medicine delivery in nearby areas.</p>
+        </div>
+
+        <div class="card">
+            <h3>👨‍⚕️ Doctor Consultation</h3>
+            <p>Doctor advice available for patients.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="doctor">
+
+    <h2>Doctor</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="image/doc1.jpg" alt="Doctor">
+
+            <h3>Dr. Harry</h3>
+
+            <p>MBBS, DNB, GENREL SERGION</p>
+
+            <p></p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doc2.jpg" alt="Doctor">
+
+            <h3>Dr. Phillip</h3>
+
+            <p>MBBS, DNB, DGO</p>
+
+            <p></p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doc3.jpg" alt="Doctor">
+
+            <h3>Dr. Ben</h3>
+
+            <p>MBBS (Hons.)</p>
+
+            <p></p>
+
+        </div>
+
+        <div class="card">
+
+            <img src="image/doc4.jpg" alt="Doctor">
+
+            <h3>Dr. Lisa</h3>
+
+            <p>MBBS, DNB (Medicine)</p>
+
+            <p></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="shop">
+
+    <h2>Medical Shop Gallery</h2>
+
+    <div class="gallery">
+
+        <img src="https://media.gettyimages.com/id/1208106577/photo/topshot-people-gather-at-a-pharmacy-to-buy-supplies-following-indian-prime-ministers.jpg?s=612x612&w=0&k=20&c=HFugYPa0ztI8YeuUMrpyIBwLlp7otxQO5dUit3dEI-o=" alt="Medical Shop">
+        <img src="https://media.gettyimages.com/id/2228288025/photo/a-general-view-shows-medicines-on-display-at-a-pharmacy-in-srinagar-jammu-and-kashmir-on.jpg?s=612x612&w=0&k=20&c=0zrL-fmOrvtOyta8iGVUPcxRBj-3O_ebkLjsErXXmR4=" alt="Medical Shop">
+        <img src="data:image/jpeg;base64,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" alt="Medical Shop">
+        
+
+    </div>
+
+</section>
+
+
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+    <div class="contact">
+
+        <p>📞 Phone: xxxxx xxxxx / xxxxx xxxxx</p>
+
+        <p>📧 Email: appolopharmacy@gmail.com</p>
+
+        <p>📍 Address: Netaji Shubash Chandra Road, Kolkata - 700001</p>
+
+        
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Appolo Pharmacy | All Rights Reserved</p>
+</footer>
+
+<div class="floating-buttons">
+
+    <a class="call-btn" href="tel: xxxxx xxxxx">
+        📞 Call 1
+    </a>
+
+    <a class="call-btn" href="tel: xxxxx xxxxx">
+        📞 Call 2
+    </a>
+
+    
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+    
